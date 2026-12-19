@@ -94,25 +94,25 @@ async function discoverModels(config, fetchFn = fetch) {
 // index.ts
 var index_default = definePluginEntry({
   id: PROVIDER,
-  name: "Liquid Inference",
-  description: "Liquid Inference model provider",
+  name: "Architect Inference",
+  description: "Architect Inference model provider",
   register(api) {
     const config = readConfig(api.pluginConfig);
     api.registerProvider({
       id: PROVIDER,
-      label: "Liquid Inference",
-      docsPath: "https://inference.ai.exchange/docs/connect-openclaw",
+      label: "Architect Inference",
+      docsPath: "https://architect.co/inference/docs/connect-openclaw",
       envVars: [API_KEY_ENV],
       auth: [
         createProviderApiKeyAuthMethod({
           providerId: PROVIDER,
           methodId: "api-key",
-          label: "Liquid Inference API key",
+          label: "Architect Inference API key",
           hint: "A buyer key with the spend scope, from https://inference.ai.exchange",
           optionKey: "liquidApiKey",
           flagName: "--liquid-api-key",
           envVar: API_KEY_ENV,
-          promptMessage: "Enter your Liquid Inference API key",
+          promptMessage: "Enter your Architect Inference API key",
           defaultModel: DEFAULT_MODEL_REF,
           // Onboarding offers liquid.auto only when no primary model is set.
           preserveExistingPrimary: true

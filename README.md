@@ -1,15 +1,19 @@
-# Liquid Inference for OpenClaw
+# Architect Inference for OpenClaw
 
-Adds [Liquid Inference](https://inference.ai.exchange) to
-[OpenClaw](https://openclaw.ai) as the model provider `liquid`. The exchange
-auctions each model request, fixes a price cap before the first token and
-charges for the tokens used.
+Adds [Architect Inference](https://architect.co/inference/) to
+[OpenClaw](https://openclaw.ai) as the model provider `liquid`. Architect
+Inference is an auction exchange for LLM inference, from
+[Architect](https://architect.co). The exchange auctions each model request,
+fixes a price cap before the first token and charges for the tokens used.
+
+The provider id `liquid`, the `LIQUID_API_KEY` variable and the `liquid.auto`
+model keep their names, so an existing setup keeps working.
 
 ## Requirements
 
 - OpenClaw 2026.10.5 or later, on Node 24.16 or later.
-- A Liquid Inference buyer key with the `spend` scope. See
-  [API keys](https://inference.ai.exchange/docs/keys).
+- An Architect Inference buyer key with the `spend` scope. See
+  [API keys](https://architect.co/inference/docs/keys).
 
 ## Install
 
@@ -22,7 +26,7 @@ openclaw config set agents.defaults.model.primary "liquid/liquid.auto"
 `--accept-capabilities` accepts what the plugin declares: a model provider.
 The second command saves the key in OpenClaw's credential store, so a gateway
 that runs as a service does not need the environment variable. `openclaw
-onboard` also offers Liquid Inference as a provider and asks for the key.
+onboard` also offers Architect Inference as a provider and asks for the key.
 
 The plugin keeps your other providers and fallbacks. It sets
 `liquid/liquid.auto` as the primary model only when no primary model is set.
@@ -65,7 +69,7 @@ output limit.
 
 Every request also carries `X-Title: OpenClaw`, which labels the client on
 receipts. An extra header with the name of a default header replaces it. See
-[Purchasing rules](https://inference.ai.exchange/docs/rules) for the headers
+[Purchasing rules](https://architect.co/inference/docs/rules) for the headers
 the exchange reads.
 
 ## Refusals
@@ -81,7 +85,7 @@ window; adding credit does not end the window.
 
 A newer OpenClaw refuses `openclaw config set` while a gateway runs. Run
 `openclaw gateway stop` first, then start the gateway again. See
-[the OpenClaw guide](https://inference.ai.exchange/docs/connect-openclaw) for
+[the OpenClaw guide](https://architect.co/inference/docs/connect-openclaw) for
 fallbacks, retries and troubleshooting.
 
 ## Development
@@ -122,3 +126,21 @@ so no secret is needed.
 ```bash
 gh workflow run release.yml --ref v<version> -f dry_run=false
 ```
+
+## Links
+
+- [Architect Inference](https://architect.co/inference/): the exchange.
+- [Documentation](https://architect.co/inference/docs): guides for each app and API.
+- [Models](https://architect.co/inference/models): the models on the exchange and their prices.
+
+Other open-source tools for Architect Inference:
+
+| Repository                                                                              | What it is                                                  |
+| --------------------------------------------------------------------------------------- | ----------------------------------------------------------- |
+| [arc-cli](https://github.com/architect-xyz/arc-cli)                                     | The `arc` command. It runs a coding agent on the exchange.  |
+| [liquid-inference-guide](https://github.com/architect-xyz/liquid-inference-guide)       | Setup guides, agent skills and reference provider code.     |
+| [ai-sdk-provider](https://github.com/architect-xyz/ai-sdk-provider)                     | The provider for the Vercel AI SDK.                         |
+| [hermes-liquid-inference](https://github.com/architect-xyz/hermes-liquid-inference)     | The plugin for Hermes Agent.                                |
+| [liquid-dify-plugin](https://github.com/architect-xyz/liquid-dify-plugin)               | The plugin for Dify.                                        |
+| [liquid-dsh-plugin](https://github.com/architect-xyz/liquid-dsh-plugin)                 | The plugin for DeepSeek Harness.                            |
+| [comfyui-liquid-inference](https://github.com/architect-xyz/comfyui-liquid-inference)   | The image and video nodes for ComfyUI.                      |
