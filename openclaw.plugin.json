@@ -1,7 +1,7 @@
 {
   "id": "liquid",
-  "name": "Liquid Inference",
-  "description": "Liquid Inference model provider: an auction exchange for LLM inference, with a price cap on each request",
+  "name": "Architect Inference",
+  "description": "Architect Inference model provider: an auction exchange for LLM inference, with a price cap on each request",
   "categories": ["models"],
   "providers": ["liquid"],
   "setup": {
@@ -17,13 +17,13 @@
       "provider": "liquid",
       "method": "api-key",
       "choiceId": "liquid-api-key",
-      "choiceLabel": "Liquid Inference API key",
+      "choiceLabel": "Architect Inference API key",
       "groupId": "liquid",
-      "groupLabel": "Liquid Inference",
+      "groupLabel": "Architect Inference",
       "optionKey": "liquidApiKey",
       "cliFlag": "--liquid-api-key",
       "cliOption": "--liquid-api-key <key>",
-      "cliDescription": "Liquid Inference API key"
+      "cliDescription": "Architect Inference API key"
     }
   ],
   "uiHints": {
